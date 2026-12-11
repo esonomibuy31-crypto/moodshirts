@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "moodshirts-static-v6";
+const CACHE_NAME = "moodshirts-static-v7";
 const FILES = [
   "./", "./index.html", "./tienda.html", "./producto.html", "./sobre-mi.html", "./blog.html", "./contacto.html",
   "./aviso-legal.html", "./politica-cookies.html", "./politica-privacidad.html", "./envios-devoluciones.html", "./terminos-condiciones.html",
