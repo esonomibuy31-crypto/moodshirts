@@ -17,7 +17,7 @@ Catálogo streetwear en español, estático y preparado para GitHub Pages. No ne
 - El formulario prepara un correo dirigido a moodshirts12@gmail.com en la aplicación de correo del cliente. La web no envía el mensaje automáticamente; la persona debe revisarlo y pulsar Enviar.
 - La newsletter no está conectada a un servicio. No se almacena ningún correo.
 - Las fotos de producto disponibles muestran una sola variante visual por diseño. El selector guarda negro o blanco, pero la foto no cambia hasta disponer de una foto propia para cada variante.
-- El widget de reseñas de Elfsight se muestra en portada. El filtro por precio, los pagos y los inicios de sesión no están activos.
+- Las reseñas están retiradas temporalmente mientras se define una solución propia. El filtro por precio, los pagos y los inicios de sesión no están activos.
 - El popup de bienvenida aparece una vez por sesión. La suscripción al 10 % todavía no se envía ni guarda hasta conectar un proveedor de newsletter.
 - Los textos legales incluyen datos y condiciones pendientes de confirmar. Revísalos antes de hacer ventas.
 
