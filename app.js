@@ -522,7 +522,7 @@ function registerServiceWorker() {
 document.addEventListener("click", handleClick);
 initializeShell();
 setupForms();
-window.setTimeout(showSignupPopup, 5000);
+window.setTimeout(showSignupPopup, 8000);
 setupReveal();
 registerServiceWorker();
 
