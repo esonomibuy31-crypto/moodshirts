@@ -81,9 +81,8 @@ function icon(name) {
 function headerMarkup() {
   const current = document.body.dataset.page;
   const nav = [
-    ["index.html", "Inicio", current === "home" && location.hash !== "#opiniones"],
+    ["index.html", "Inicio", current === "home"],
     ["tienda.html", "Tienda", current === "shop" || current === "product"],
-    ["index.html#opiniones", "Reseñas", current === "home" && location.hash === "#opiniones"],
     ["sobre-mi.html", "Sobre mí", current === "about"],
     ["blog.html", "Blog", current === "blog"],
     ["contacto.html", "Contacto", current === "contact"]
@@ -126,7 +125,6 @@ function renderHome() {
     "<section class='benefits'><div class='wrap benefits-grid'><div class='benefit'><span class='benefit-icon'>✦</span><span>Diseños con humor</span></div><div class='benefit'><span class='benefit-icon'>◐</span><span>Negro y blanco</span></div><div class='benefit'><span class='benefit-icon'>↕</span><span>Tallas XS–XL</span></div><div class='benefit'><span class='benefit-icon'>♛</span><span>Identidad MoodShirts</span></div><div class='benefit'><span class='benefit-icon'>＋</span><span>Compra online próximamente</span></div></div></section>" +
     "<section class='section'><div class='wrap'><div class='section-head'><div><span class='eyebrow'>¿Qué mood tienes hoy?</span><h2 class='section-title'>Encuentra tu <span>mood</span></h2></div><p class='section-copy'>De la risa a la actitud: entra en la colección que encaja contigo.</p></div><div class='categories-grid'>" + categoryCards() + "</div></div></section>" +
     "<section class='section' style='padding-top:20px'><div class='wrap'><div class='section-head'><div><span class='eyebrow'>La colección</span><h2 class='section-title'>Diseños <span>destacados</span></h2></div><a class='text-link' href='tienda.html'>Ver toda la tienda →</a></div><div class='product-grid'>" + featured.map(productCard).join("") + "</div></div></section>" +
-    "<section class='section reviews-section' id='opiniones'><div class='wrap'><div class='section-head'><div><span class='eyebrow'>La comunidad MoodShirts</span><h2 class='section-title'>Opiniones <span>de clientes</span></h2></div><p class='section-copy'>¿Ya tienes una MoodShirts? Comparte tu experiencia.</p></div><div class='reviews-widget'><div class='elfsight-app-4352a67e-388e-4b6d-833e-f9d127c60001' data-elfsight-app-lazy></div></div></div></section>" +
     "<section class='section'><div class='wrap'><div class='brand-panel reveal'><div class='brand-photo'><img src='assets/images/campaign/about.png' alt='Modelo con sudadera negra en una calle urbana con grafiti azul' loading='lazy' width='1024' height='1536'></div><div class='brand-copy'><span class='eyebrow'>La actitud se lleva puesta</span><h2 class='display'>No es solo una camiseta, <span class='blue'>es tu actitud.</span></h2><p>En MoodShirts creemos que la ropa también habla por ti. Diseñamos camisetas con frases originales, humor y personalidad para que encuentres una prenda con la que te identifiques y expreses tu propio mood.</p><div class='values-grid'><span class='value'>Diseños originales</span><span class='value'>Estilo y personalidad</span><span class='value'>Tallas XS–XL</span><span class='value'>Colores negro y blanco</span></div><a class='text-link' href='sobre-mi.html'>Conoce MoodShirts →</a></div></div></div></section>" +
     "<section class='section' style='padding-top:20px'><div class='wrap'><div class='section-head'><div><span class='eyebrow'>Comunidad</span><h2 class='section-title'>Únete a la <span>#MoodShirtsFamily</span></h2></div><a class='text-link' href='" + SITE.instagram + "' target='_blank' rel='noopener noreferrer'>@moodshirts12 ↗</a></div><div class='community-grid'>" +
     "<a class='community-tile' href='" + SITE.instagram + "' target='_blank' rel='noopener noreferrer'><img src='assets/images/campaign/hero-branded.png' alt='Campaña MoodShirts con dos modelos en una calle urbana' loading='lazy'><span>Street moods</span></a>" +
@@ -134,14 +132,6 @@ function renderHome() {
     "<a class='community-tile' href='producto.html?id=jaume'><img src='assets/images/products/jaume.png' alt='Diseño Modo Jaume Josa activado' loading='lazy'><span>Mood activado</span></a>" +
     "<a class='community-tile' href='producto.html?id=mujer-divorciada'><img src='assets/images/products/mujer-divorciada.png' alt='Diseño Mujer divorciada' loading='lazy'><span>Actitud propia</span></a></div></div></section>" +
     "<section class='newsletter'><div class='wrap newsletter-inner'><div><span class='eyebrow'>La familia MoodShirts</span><h2 class='display'>Novedades con <span class='blue'>actitud</span></h2><p>La newsletter se activará cuando conectemos el servicio de correo. Mientras tanto, síguenos en Instagram para conocer los próximos diseños.</p></div><form class='newsletter-form' id='newsletter-form'><label class='sr-only' for='newsletter-email'>Tu correo electrónico</label><input id='newsletter-email' type='email' required placeholder='Tu correo electrónico' autocomplete='email'><button class='btn' type='submit'>Suscribirme</button><p class='newsletter-note' id='newsletter-status'>La oferta del 10 % y el envío de correos se activarán al conectar la tienda. No guardamos tu dirección ahora.</p></form></div></section>";
-}
-function loadElfsightPlatform() {
-  if (document.querySelector("script[data-elfsight-platform]")) return;
-  const script = document.createElement("script");
-  script.src = "https://elfsightcdn.com/platform.js";
-  script.async = true;
-  script.dataset.elfsightPlatform = "true";
-  document.body.appendChild(script);
 }
 function renderShop() {
   return "<section class='page-intro'><div class='wrap'><span class='eyebrow'>La tienda MoodShirts</span><h1 class='display'>Viste tu <span class='blue'>mood</span></h1><p>Explora los diseños disponibles. Todos se ofrecen en negro o blanco y en tallas XS–XL. Consulta el precio de cada diseño. La compra online todavía no está disponible.</p></div></section>" +
@@ -192,13 +182,6 @@ function renderMain() {
   const html = renderers[page] ? renderers[page]() : renderLegal(page);
   const main = document.getElementById("main-content");
   main.innerHTML = html;
-  if (page === "home") {
-    loadElfsightPlatform();
-    if (location.hash === "#opiniones") requestAnimationFrame(function () {
-      const reviews = document.getElementById("opiniones");
-      if (reviews) reviews.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  }
   if (page === "shop") applyShopFilters();
   if (page === "product") {
     const params = new URLSearchParams(location.search);
@@ -319,7 +302,7 @@ function showCookieNotice() {
   const notice = document.createElement("aside");
   notice.className = "cookie-notice";
   notice.setAttribute("aria-label", "Aviso sobre almacenamiento local");
-  notice.innerHTML = "<h2>Tu cesta, en tu dispositivo</h2><p>Guardamos localmente tus favoritos y selección. La portada carga el widget de reseñas de Elfsight; consulta qué datos técnicos y cookie temporal utiliza en la política de cookies.</p><div class='cookie-actions'><button class='btn btn-small' type='button' data-action='notice-dismiss'>Entendido</button><a class='btn btn-small btn-outline' href='politica-cookies.html'>Detalles</a></div>";
+  notice.innerHTML = "<h2>Tu cesta, en tu dispositivo</h2><p>Guardamos tus favoritos y selección en este dispositivo. Consulta la política de cookies para conocer los detalles del almacenamiento local.</p><div class='cookie-actions'><button class='btn btn-small' type='button' data-action='notice-dismiss'>Entendido</button><a class='btn btn-small btn-outline' href='politica-cookies.html'>Detalles</a></div>";
   document.body.appendChild(notice);
 }
 function showSignupPopup() {
