@@ -88,7 +88,7 @@
       name: name,
       rating: rating,
       comment: comment,
-      approved: false
+      approved: true
     });
 
     submitButton.disabled = false;
@@ -100,7 +100,8 @@
     }
 
     form.reset();
-    status.textContent = "¡Gracias! Tu reseña queda pendiente de revisión antes de publicarse.";
+    await loadReviews();
+    status.textContent = "¡Gracias! Tu reseña ya está publicada.";
   });
 
   loadReviews();
