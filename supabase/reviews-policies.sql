@@ -23,6 +23,7 @@ grant select, insert on table public.reviews to anon;
 
 drop policy if exists "Public can read approved reviews" on public.reviews;
 drop policy if exists "Visitors can submit reviews for moderation" on public.reviews;
+drop policy if exists "Visitors can submit reviews for automatic publication" on public.reviews;
 
 create policy "Public can read approved reviews"
 on public.reviews
@@ -30,8 +31,8 @@ for select
 to anon
 using (approved = true);
 
-create policy "Visitors can submit reviews for moderation"
+create policy "Visitors can submit reviews for automatic publication"
 on public.reviews
 for insert
 to anon
-with check (approved = false);
+with check (approved = true);
