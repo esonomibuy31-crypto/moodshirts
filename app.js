@@ -176,7 +176,7 @@ function setBlogMetadata(post) {
 function renderBlog() {
   const post = posts.find(function (item) { return item.id === new URLSearchParams(location.search).get("post"); });
   setBlogMetadata(post);
-  if (post) return "<article class='wrap article-body'><a class='text-link' href='blog.html'>← Volver al blog</a><span class='eyebrow' style='display:block;margin-top:25px'>" + esc(post.label) + "</span><h1 class='display'>" + esc(post.title) + "</h1>" + (post.author ? "<p class='article-author'>Por " + esc(post.author) + "</p>" : "") + post.body.map(renderBlogBlock).join("") + "</article>";
+  if (post) return "<article class='wrap article-body'><a class='text-link' href='blog.html'>← Volver al blog</a><span class='eyebrow' style='display:block;margin-top:25px'>" + esc(post.label) + "</span><h1 class='display'>" + esc(post.title) + "</h1>" + post.body.map(renderBlogBlock).join("") + (post.author ? "<p class='article-author'>Por " + esc(post.author) + "</p>" : "") + "</article>";
   return "<section class='page-intro'><div class='wrap'><span class='eyebrow'>Notas de MoodShirts</span><h1 class='display'>El <span class='blue'>blog</span></h1><p>Ideas de estilo y pequeñas historias sobre los moods de cada día.</p></div></section><section class='section' style='padding-top:25px'><div class='wrap article-grid'>" + posts.map(function (item) { return "<article class='article-card reveal'><span class='eyebrow'>" + esc(item.label) + "</span><h2>" + esc(item.title) + "</h2><p>" + esc(item.excerpt) + "</p><a class='text-link' href='blog.html?post=" + encodeURIComponent(item.id) + "'>Leer artículo →</a></article>"; }).join("") + "</div></section>";
 }
 function renderContact() {
