@@ -21,6 +21,9 @@ alter table public.reviews enable row level security;
 
 grant select, insert on table public.reviews to anon;
 
+drop policy if exists "Public can read approved reviews" on public.reviews;
+drop policy if exists "Visitors can submit reviews for moderation" on public.reviews;
+
 create policy "Public can read approved reviews"
 on public.reviews
 for select
