@@ -1,9 +1,9 @@
 "use strict";
-const CACHE_NAME = "moodshirts-static-v19";
+const CACHE_NAME = "moodshirts-static-v20";
 const FILES = [
   "./", "./index.html", "./tienda.html", "./producto.html", "./sobre-mi.html", "./blog.html", "./contacto.html",
   "./aviso-legal.html", "./politica-cookies.html", "./politica-privacidad.html", "./envios-devoluciones.html", "./terminos-condiciones.html",
-  "./styles.css", "./styles.css?v=leadmagnet-2", "./app.js", "./app.js?v=leadmagnet-2", "./app.js?v=supabase-reviews-1", "./reviews.js?v=supabase-1", "./supabase-config.js?v=supabase-1", "./app.js?v=contact-15", "./manifest.webmanifest", "./assets/icons/favicon.svg", "./assets/icons/icon-192.png", "./assets/icons/icon-512.png",
+  "./styles.css", "./styles.css?v=leadmagnet-2", "./app.js", "./app.js?v=leadmagnet-2", "./app.js?v=blog-clean-1", "./app.js?v=supabase-reviews-1", "./reviews.js?v=supabase-1", "./supabase-config.js?v=supabase-1", "./app.js?v=contact-15", "./manifest.webmanifest", "./assets/icons/favicon.svg", "./assets/icons/icon-192.png", "./assets/icons/icon-512.png",
   "./assets/images/logo-moodshirts.png", "./assets/images/campaign/hero.png", "./assets/images/campaign/hero-branded.png", "./assets/images/campaign/about.png", "./assets/images/campaign/signup-popup.png",
   "./assets/images/products/practicas.png", "./assets/images/products/rubia.png", "./assets/images/products/jaume.png",
   "./assets/images/products/mujer-divorciada.png", "./assets/images/products/divorciado-lunes.png", "./assets/images/products/suegra.png",
