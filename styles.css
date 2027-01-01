@@ -272,3 +272,53 @@
 .detail-image{overflow:hidden;border-color:#1d3655;border-radius:8px;background:radial-gradient(ellipse at 50% 42%,#182b43,#080b11 72%);box-shadow:0 18px 50px #0005}.detail-copy h1{letter-spacing:-.025em}.detail-actions .btn{box-shadow:0 8px 24px #0869d633}
 @media(max-width:900px){.shop-product-rail{grid-auto-columns:minmax(245px,calc((100% - 18px)/2))}.shop-hero-stamp{width:200px;height:200px;flex-basis:200px}.shop-hero-stamp span{font-size:3.8rem}}
 @media(max-width:600px){.shop-hero{min-height:350px}.shop-hero-inner{padding-top:45px;padding-bottom:50px}.shop-hero-copy h1{font-size:clamp(3.2rem,15vw,5rem)}.shop-hero-copy p{font-size:.9rem;max-width:340px}.shop-hero-stamp{position:absolute;right:-20px;bottom:34px;width:110px;height:110px;flex-basis:110px;opacity:.5}.shop-hero-stamp span{font-size:2.1rem}.shop-hero-stamp b{font-size:.48rem;margin-top:7px}.shop-hero-stamp i{right:10px;top:7px;font-size:.8rem}.shop-heading{align-items:flex-start}.shop-heading-note{display:none}.shop-product-rail{grid-auto-columns:minmax(245px,82%);gap:12px}.shop-product-rail .product-media{min-height:270px}.shop-product-rail .product-media img{height:260px}.shop-scroll-controls button{width:38px;height:38px}.shop-collection{padding-top:38px}}
+
+
+/* Escaparate de prendas colgadas: referencia visual MoodShirts */
+.rack-intro{position:relative;overflow:hidden;background:linear-gradient(112deg,#050505 0%,#080d16 62%,#0b2444 100%);border-bottom:1px solid #173b66}
+.rack-intro:after{content:"";position:absolute;width:420px;height:420px;right:5%;top:-260px;border:1px solid #1680ff55;border-radius:50%;box-shadow:0 0 0 42px #1680ff0c,0 0 0 86px #1680ff08}
+.rack-intro-inner{position:relative;z-index:1;min-height:235px;display:flex;align-items:center;justify-content:space-between;gap:28px;padding-top:38px;padding-bottom:38px}
+.rack-intro-inner h1{margin:9px 0;font-size:clamp(3rem,7vw,5.6rem);line-height:.92;letter-spacing:-.04em}
+.rack-intro-inner p{max-width:570px;margin:12px 0 0;color:#c3ccda;line-height:1.65}
+.rack-intro-mark{width:128px;height:128px;flex:0 0 128px;display:grid;place-content:center;transform:rotate(8deg);border:1.5px solid #1680ff;border-radius:50%;color:#fff;text-align:center;box-shadow:0 0 0 8px #1680ff12}
+.rack-intro-mark span{color:#1680ff;font-family:var(--font-display);font-size:2.7rem;font-weight:950;line-height:.9;text-shadow:2px 2px #fff}
+.rack-intro-mark b{margin-top:8px;font-size:.55rem;line-height:1.05;letter-spacing:.16em}
+.rack-showroom{overflow:hidden;padding:28px 0 54px;background:#f4f4f2;color:#111}
+.rack-topline{display:flex;align-items:center;justify-content:center;gap:14px;padding:4px 0 22px;color:#242424;font-size:.62rem;font-weight:950;letter-spacing:.18em}
+.rack-topline i{width:38px;height:1px;background:#1680ff}
+.rack-controls{margin-bottom:20px}
+.rack-showroom .shop-search{border-color:#c8c8c8;background:#fff;color:#111}
+.rack-showroom .shop-search input{color:#111}
+.rack-showroom .shop-search input::placeholder{color:#777}
+.rack-showroom .filter-chip{border-color:#c7c7c7;background:#fff;color:#333}
+.rack-showroom .filter-chip.active,.rack-showroom .filter-chip:hover{border-color:#1269d3;background:#1269d3;color:#fff}
+.rack-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:42px}
+.rack-showroom .shop-result-count{color:#555}
+.rack-showroom .shop-scroll-controls button{border-color:#b9c3cf;background:#fff;color:#111}
+.rack-showroom .shop-scroll-controls button:hover{border-color:#1269d3;background:#1269d3;color:#fff}
+.hanger-rail-wrap{position:relative;margin:0 -4vw;padding:0 4vw}
+.hanger-rail{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#1269d3 #ddd;padding:8px 4px 20px}
+.hanger-rail:before{content:"";position:absolute;z-index:0;top:17px;left:0;right:0;height:4px;border-radius:4px;background:linear-gradient(#777,#d7d7d7 45%,#777);box-shadow:0 2px 3px #0002}
+.hanger-item{position:relative;z-index:1;min-width:0;scroll-snap-align:start;padding-top:17px}
+.hanger-product-link{position:relative;display:flex;min-height:355px;flex-direction:column;align-items:center;color:#111;text-decoration:none}
+.hanger-hook{position:relative;z-index:2;width:13px;height:19px;margin-top:-3px;border:2px solid #777;border-bottom:0;border-radius:10px 10px 0 0}
+.hanger-hook:after{content:"";position:absolute;left:4px;top:9px;width:2px;height:13px;background:#777}
+.hanger-bar{position:relative;z-index:2;width:76%;height:9px;margin-top:8px;border:1px solid #a6a6a6;border-radius:2px 2px 7px 7px;background:linear-gradient(#fff,#b9b9b9);box-shadow:0 2px 3px #0002}
+.hanger-price-tag{position:absolute;z-index:4;top:39px;right:4px;min-width:58px;padding:7px 7px 6px;border:1px solid #d5d5d5;border-radius:2px;background:#fff;color:#111;font-size:.68rem;font-weight:950;text-align:center;box-shadow:2px 3px 7px #0002;transform:rotate(4deg)}
+.hanger-price-tag:before{content:"";position:absolute;left:-9px;top:-10px;width:1px;height:18px;background:#888;transform:rotate(-25deg)}
+.hanger-garment{display:flex;width:100%;height:225px;align-items:center;justify-content:center;margin-top:5px;overflow:hidden}
+.hanger-garment img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 8px 5px #00000012);transition:transform .35s ease}
+.hanger-item:hover .hanger-garment img,.hanger-item:focus-within .hanger-garment img{transform:translateY(5px) scale(1.045)}
+.hanger-caption{display:flex;width:100%;min-height:98px;flex-direction:column;align-items:center;gap:5px;padding:8px 5px 0;text-align:center}
+.hanger-caption strong{max-width:100%;font-family:var(--font-display);font-size:.76rem;line-height:1.25;text-transform:uppercase}
+.hanger-caption small{color:#666;font-size:.64rem}
+.hanger-caption b{margin-top:5px;color:#1269d3;font-size:.59rem;letter-spacing:.13em}
+.hanger-caption b span{font-size:.9rem}
+.hanger-favorite{position:absolute;top:47px;left:3px;z-index:5;width:29px;height:29px;border:1px solid #ccc;border-radius:50%;background:#fff;color:#111;font-size:1.05rem;cursor:pointer}
+.hanger-favorite.active{border-color:#1269d3;color:#1269d3}
+.rack-bottom-note{margin:12px 0 0;color:#555;font-size:.64rem;font-weight:900;letter-spacing:.12em;text-align:center;text-transform:uppercase}
+.rack-bottom-note span{padding:0 8px;color:#1269d3}
+.hanger-rail .empty-state{grid-column:1/-1;color:#222}
+@media(min-width:1100px){.hanger-rail{grid-auto-columns:minmax(150px,1fr)}}
+@media(max-width:900px){.hanger-rail{grid-auto-columns:180px}.hanger-product-link{min-height:340px}.hanger-garment{height:215px}}
+@media(max-width:600px){.rack-intro-inner{min-height:205px;padding-top:30px;padding-bottom:30px}.rack-intro-inner h1{font-size:clamp(2.8rem,13vw,4.2rem)}.rack-intro-inner p{max-width:290px;font-size:.85rem}.rack-intro-mark{width:86px;height:86px;flex-basis:86px;opacity:.85}.rack-intro-mark span{font-size:1.9rem}.rack-intro-mark b{font-size:.42rem}.rack-showroom{padding-top:20px}.rack-topline{font-size:.53rem;padding-bottom:16px}.rack-controls{gap:10px}.rack-heading{margin-bottom:4px}.hanger-rail{grid-auto-columns:155px;gap:8px}.hanger-product-link{min-height:320px}.hanger-garment{height:200px}.hanger-caption strong{font-size:.7rem}.hanger-price-tag{right:1px;font-size:.62rem}.hanger-favorite{left:0;width:27px;height:27px}}
