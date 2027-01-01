@@ -159,3 +159,40 @@
 @media (max-height:520px) and (min-width:721px){
   .signup-dialog{width:min(430px,72vw);max-height:calc(100dvh - 20px)}
 }
+
+
+/* Ajuste final del popup de escritorio y botón de cierre */
+@media (min-width:721px){
+  .signup-layer .signup-dialog{
+    width:min(600px,calc(100vw - 40px)) !important;
+    max-height:calc(100dvh - 40px);
+    aspect-ratio:3/2;
+  }
+  .signup-layer .signup-close{
+    top:10px;
+    right:10px;
+    width:40px;
+    height:40px;
+    display:grid;
+    place-items:center;
+    border:1px solid #ffffff55;
+    border-radius:50%;
+    background:#050505d9;
+    color:#fff;
+    font-size:0;
+    line-height:1;
+  }
+  .signup-layer .signup-close span{
+    display:block;
+    color:#fff;
+    font-family:Arial,sans-serif;
+    font-size:30px;
+    font-weight:400;
+    line-height:1;
+    transform:translateY(-1px);
+  }
+  .signup-layer .signup-close:hover{
+    background:#1264d8;
+    border-color:#fff;
+  }
+}
