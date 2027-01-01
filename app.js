@@ -549,11 +549,21 @@ function setupReveal() {
   items.forEach(function (item) { observer.observe(item); });
 }
 function registerServiceWorker() {
-  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(function (registration) {
-      registration.update().catch(function () {});
-    }).catch(function (error) { console.info("PWA offline no disponible en este navegador.", error); });
-  }
+  if (!("serviceWorker" in navigator) || !(location.protocol === "https:" || location.hostname === "localhost")) return;
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (refreshing) return;
+    refreshing = true;
+    try {
+      const key = "moodshirts-worker-refresh-v41";
+      if (sessionStorage.getItem(key) === "1") return;
+      sessionStorage.setItem(key, "1");
+    } catch (error) { /* La actualización sigue funcionando sin sessionStorage. */ }
+    location.reload();
+  });
+  navigator.serviceWorker.register("./sw.js?v=41", { updateViaCache: "none" }).then(function (registration) {
+    registration.update().catch(function () {});
+  }).catch(function (error) { console.info("PWA offline no disponible en este navegador.", error); });
 }
 document.addEventListener("click", handleClick);
 initializeShell();
