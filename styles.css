@@ -81,3 +81,33 @@
 .review-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .review-form button:disabled{opacity:.6;cursor:wait}
 @media(max-width:720px){.reviews-layout{grid-template-columns:1fr}.review-item,.review-form{padding:18px}}
+
+
+/* Upselling y cross-selling MoodShirts */
+.upsell-panel{margin:28px 0;padding:22px;border:1px solid #1768cf;background:linear-gradient(135deg,#101827,#090b10);border-radius:8px}
+.upsell-panel h2{margin:8px 0;font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.25rem);text-transform:uppercase}
+.upsell-panel>p{color:#c4cbd5}
+.upsell-price{display:flex;align-items:baseline;gap:12px;margin:17px 0}
+.upsell-price strong{font-size:1.8rem;color:var(--blue2)}
+.upsell-price span{font-size:.82rem;color:#aaa}
+.upsell-panel .btn{width:100%;max-width:330px}
+.related-products{margin:34px 0}
+.related-products h2{margin:8px 0 18px;font-size:clamp(1.8rem,4vw,2.6rem)}
+.recommendation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.recommendation-card{min-width:0;overflow:hidden;border:1px solid #292929;border-radius:8px;background:#101010}
+.recommendation-image{display:block;aspect-ratio:4/4.5;overflow:hidden;background:#151515}
+.recommendation-image img{width:100%;height:100%;object-fit:contain;padding:8px;transition:transform .25s}
+.recommendation-card:hover .recommendation-image img{transform:scale(1.035)}
+.recommendation-copy{padding:12px}
+.recommendation-copy h3{margin:0 0 6px;font-family:var(--font-display);font-size:1rem;text-transform:uppercase}
+.recommendation-copy p{margin:0 0 10px;color:var(--blue2);font-weight:850}
+.recommendation-card-compact{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;border:1px solid #292929}
+.recommendation-card-compact .recommendation-image{aspect-ratio:1/1}
+.recommendation-card-compact .recommendation-copy{padding:8px}
+.recommendation-card-compact .recommendation-copy h3{font-size:.78rem}
+.recommendation-card-compact .recommendation-copy p{font-size:.76rem;margin-bottom:6px}
+.recommendation-card-compact .btn{min-height:34px;padding:6px 9px;font-size:.65rem}
+.cart-recommendations{margin-top:22px;padding-top:18px;border-top:1px solid #303030}
+.cart-recommendations h3{margin:5px 0 12px;font-family:var(--font-display);font-size:1.3rem;text-transform:uppercase}
+.cart-recommendation-list{display:grid;gap:9px}
+@media(max-width:600px){.recommendation-grid{gap:9px}.recommendation-copy{padding:9px}.recommendation-copy h3{font-size:.88rem}.upsell-panel{padding:17px}.cart-recommendation-list{gap:7px}}
