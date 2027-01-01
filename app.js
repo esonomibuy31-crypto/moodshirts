@@ -149,12 +149,34 @@ function renderShop() {
     categories.map(function (category) { return "<button class='filter-chip' type='button' data-filter='" + category.id + "'>" + esc(category.name) + "</button>"; }).join("") +
     "<button class='filter-chip' type='button' data-action='favorites-filter'>♡ Favoritos</button><p class='shop-pending'>El filtro por precio estará disponible más adelante.</p></div><p class='shop-result-count' id='shop-result-count'></p><div class='product-grid' id='shop-products'></div></div></section>";
 }
+function packPriceCents(product) {
+  return Math.max(0, product.priceCents * 2 - 390);
+}
+function getRelatedProducts(productId, limit) {
+  const current = products.find(function (item) { return item.id === productId; });
+  if (!current) return products.slice(0, limit || 2);
+  return products.filter(function (item) { return item.id !== productId; }).map(function (item) {
+    const score = item.categories.reduce(function (total, category) {
+      return total + (current.categories.includes(category) ? 1 : 0);
+    }, 0);
+    return { product: item, score: score };
+  }).sort(function (a, b) { return b.score - a.score; }).slice(0, limit || 2).map(function (entry) { return entry.product; });
+}
+function relatedProductMarkup(product, compact) {
+  return "<article class='recommendation-card" + (compact ? " recommendation-card-compact" : "") + "'>" +
+    "<a class='recommendation-image' href='producto.html?id=" + encodeURIComponent(product.id) + "'><img src='" + product.image + "' alt='Camiseta " + esc(product.name) + "' loading='lazy'></a>" +
+    "<div class='recommendation-copy'><h3><a href='producto.html?id=" + encodeURIComponent(product.id) + "'>" + esc(product.name) + "</a></h3>" +
+    "<p>" + formatPrice(product.priceCents) + "</p><button class='btn btn-small' type='button' data-action='add-cart' data-id='" + product.id + "'>Añadir</button></div></article>";
+}
 function renderProduct() {
   const params = new URLSearchParams(location.search);
   const id = params.get("id");
   const product = products.find(function (item) { return item.id === id; }) || products[0];
   const selectedColor = params.get("color") || product.base;
-  return "<div class='wrap'><nav class='crumbs' aria-label='Ruta'><a href='index.html'>Inicio</a><span>/</span><a href='tienda.html'>Tienda</a><span>/</span><span>" + esc(product.name) + "</span></nav><section class='product-detail'><div class='detail-image'><img src='" + product.image + "' alt='Camiseta " + esc(product.name) + "' width='1122' height='1402'></div><div class='detail-copy'><span class='eyebrow'>" + esc(product.tag) + "</span><h1 class='display'>" + esc(product.name) + "</h1><p class='detail-price'>" + formatPrice(product.priceCents) + "</p><p>" + esc(product.short) + "</p><p>Una camiseta MoodShirts para llevar tu humor y personalidad a la calle. Disponible en negro y blanco.</p><div class='choice-group'><p class='choice-title'>Color: <span id='selected-color'>" + esc(selectedColor) + "</span></p><div class='color-choice'>" + colors.map(function (color) { return "<button type='button' class='" + (selectedColor === color.key ? "active" : "") + "' data-action='detail-color' data-color='" + color.key + "' aria-pressed='" + (selectedColor === color.key) + "'>" + color.key + "</button>"; }).join("") + "</div></div><div class='choice-group'><p class='choice-title'>Talla</p><div class='size-choice'>" + sizes.map(function (size, index) { return "<button type='button' class='" + (index === 2 ? "active" : "") + "' data-action='detail-size' data-size='" + size + "' aria-pressed='" + (index === 2) + "'>" + size + "</button>"; }).join("") + "</div></div><p class='detail-note'>La foto muestra el diseño de referencia. El color y la talla que elijas quedarán guardados en tu cesta local.</p><div class='detail-actions'><button class='btn' type='button' data-action='add-cart' data-id='" + product.id + "' data-detail='true'>Añadir a mi cesta</button><button class='icon-button' type='button' data-action='favorite' data-id='" + product.id + "' aria-label='Guardar en favoritos'>" + icon("heart") + "</button></div><p class='detail-note'>La cesta no tramita pagos ni pedidos. La tienda online se conectará más adelante.</p></div></section></div>";
+  return "<div class='wrap'><nav class='crumbs' aria-label='Ruta'><a href='index.html'>Inicio</a><span>/</span><a href='tienda.html'>Tienda</a><span>/</span><span>" + esc(product.name) + "</span></nav><section class='product-detail'><div class='detail-image'><img src='" + product.image + "' alt='Camiseta " + esc(product.name) + "' width='1122' height='1402'></div><div class='detail-copy'><span class='eyebrow'>" + esc(product.tag) + "</span><h1 class='display'>" + esc(product.name) + "</h1><p class='detail-price'>" + formatPrice(product.priceCents) + "</p><p>" + esc(product.short) + "</p><p>Una camiseta MoodShirts para llevar tu humor y personalidad a la calle. Disponible en negro y blanco.</p><div class='choice-group'><p class='choice-title'>Color: <span id='selected-color'>" + esc(selectedColor) + "</span></p><div class='color-choice'>" + colors.map(function (color) { return "<button type='button' class='" + (selectedColor === color.key ? "active" : "") + "' data-action='detail-color' data-color='" + color.key + "' aria-pressed='" + (selectedColor === color.key) + "'>" + color.key + "</button>"; }).join("") + "</div></div><div class='choice-group'><p class='choice-title'>Talla</p><div class='size-choice'>" + sizes.map(function (size, index) { return "<button type='button' class='" + (index === 2 ? "active" : "") + "' data-action='detail-size' data-size='" + size + "' aria-pressed='" + (index === 2) + "'>" + size + "</button>"; }).join("") + "</div></div><p class='detail-note'>La foto muestra el diseño de referencia. El color y la talla que elijas quedarán guardados en tu cesta local.</p><div class='detail-actions'><button class='btn' type='button' data-action='add-cart' data-id='" + product.id + "' data-detail='true'>Añadir a mi cesta</button><button class='icon-button' type='button' data-action='favorite' data-id='" + product.id + "' aria-label='Guardar en favoritos'>" + icon("heart") + "</button></div>" +
+    "<section class='upsell-panel' aria-labelledby='pack-title'><span class='eyebrow'>Más por menos</span><h2 id='pack-title'>Llévate 2 y ahorra 3,90 €</h2><p>Elige dos unidades del mismo diseño y crea tu pack MoodShirts.</p><div class='upsell-price'><strong>" + formatPrice(packPriceCents(product)) + "</strong><span>Pack de 2 camisetas</span></div><button class='btn' type='button' data-action='add-pack' data-id='" + product.id + "'>Añadir pack de 2</button><p class='detail-note'>Precio orientativo del pack. La cesta es una simulación y todavía no procesa pagos.</p></section>" +
+    "<section class='related-products'><span class='eyebrow'>Completa tu mood</span><h2 class='display'>También te puede <span class='blue'>gustar</span></h2><div class='recommendation-grid'>" + getRelatedProducts(product.id, 2).map(function (item) { return relatedProductMarkup(item, false); }).join("") + "</div></section>" +
+    "<p class='detail-note'>La cesta no tramita pagos ni pedidos. La tienda online se conectará más adelante.</p></div></section></div>";
 }
 function renderAbout() {
   return "<section class='page-intro'><div class='wrap'><span class='eyebrow'>Nuestra historia</span><h1 class='display'>Sobre <span class='blue'>MoodShirts</span></h1><p>Una marca para vestir lo que piensas, lo que sientes y lo que te hace gracia.</p></div></section><section class='wrap about-hero'><div><span class='eyebrow'>Ropa con personalidad</span><h2 class='display'>No es solo una camiseta, es tu actitud.</h2><p>En MoodShirts creemos que la ropa también habla por ti. Por eso diseñamos camisetas con frases originales, humor y personalidad. Queremos que cada persona encuentre una prenda con la que se identifique y exprese su propio mood.</p><a class='btn' href='tienda.html'>Ver diseños →</a></div><img src='assets/images/campaign/about.png' alt='Modelo con sudadera negra en un entorno urbano con grafiti azul' width='1024' height='1536'></section><section class='section' style='padding-top:0'><div class='wrap'><div class='value-cards'><div class='value-card'><strong>Diseños originales</strong><span>Frases creadas para situaciones de todos los días.</span></div><div class='value-card'><strong>Materiales de calidad</strong><span>La información de composición se añadirá al confirmar las prendas.</span></div><div class='value-card'><strong>Tallas para elegir</strong><span>XS, S, M, L y XL.</span></div><div class='value-card'><strong>Estilo propio</strong><span>Humor, calle y personalidad en cada diseño.</span></div></div></div></section>";
@@ -218,20 +240,21 @@ function applyShopFilters() {
   setupReveal();
 }
 function cartCount() {
-  return appState.cart.reduce(function (total, item) { return total + item.qty; }, 0);
+  return appState.cart.reduce(function (total, item) { return total + item.qty * (item.bundle ? 2 : 1); }, 0);
 }
 function updateCartCount() {
   const badge = document.getElementById("cart-count");
   if (badge) badge.textContent = String(cartCount());
 }
-function addToCart(id, color, size) {
+function addToCart(id, color, size, bundle) {
   const product = products.find(function (item) { return item.id === id; });
   if (!product) return;
-  const existing = appState.cart.find(function (item) { return item.id === id && item.color === color && item.size === size; });
+  const isBundle = bundle === true;
+  const existing = appState.cart.find(function (item) { return item.id === id && item.color === color && item.size === size && Boolean(item.bundle) === isBundle; });
   if (existing) existing.qty += 1;
-  else appState.cart.push({ id: id, color: color, size: size, qty: 1 });
+  else appState.cart.push({ id: id, color: color, size: size, qty: 1, bundle: isBundle });
   saveState(); renderCart(); openCart();
-  notify("Añadido a tu cesta. El subtotal estimado ya está actualizado.");
+  notify(isBundle ? "Pack de 2 añadido a tu cesta." : "Añadido a tu cesta. El subtotal estimado ya está actualizado.");
 }
 function renderCart() {
   const list = document.getElementById("cart-list");
@@ -241,12 +264,20 @@ function renderCart() {
   } else {
     list.innerHTML = appState.cart.map(function (item, index) {
       const product = products.find(function (entry) { return entry.id === item.id; });
-      return "<article class='cart-item'><img src='" + product.image + "' alt='' loading='lazy'><div><h3>" + esc(product.name) + "</h3><p>" + item.color + " · Talla " + item.size + "</p><p class='cart-item-price'>" + formatPrice(product.priceCents) + " / unidad</p><div class='qty-control'><button type='button' data-action='qty' data-index='" + index + "' data-delta='-1' aria-label='Quitar una unidad'>−</button><span>" + item.qty + "</span><button type='button' data-action='qty' data-index='" + index + "' data-delta='1' aria-label='Añadir una unidad'>+</button></div></div><button class='icon-button' type='button' data-action='remove-cart' data-index='" + index + "' aria-label='Eliminar " + esc(product.name) + "'>" + icon("close") + "</button></article>";
+      const linePrice = item.bundle ? packPriceCents(product) : product.priceCents;
+      const itemLabel = item.bundle ? "Pack de 2 camisetas" : "Unidad";
+      return "<article class='cart-item'><img src='" + product.image + "' alt='' loading='lazy'><div><h3>" + esc(product.name) + "</h3><p>" + item.color + " · Talla " + item.size + "</p><p class='cart-item-price'>" + itemLabel + " · " + formatPrice(linePrice) + "</p><div class='qty-control'><button type='button' data-action='qty' data-index='" + index + "' data-delta='-1' aria-label='Quitar una unidad'>−</button><span>" + item.qty + (item.bundle ? " pack(s)" : "") + "</span><button type='button' data-action='qty' data-index='" + index + "' data-delta='1' aria-label='Añadir una unidad'>+</button></div></div><button class='icon-button' type='button' data-action='remove-cart' data-index='" + index + "' aria-label='Eliminar " + esc(product.name) + "'>" + icon("close") + "</button></article>";
     }).join("");
+    const inCart = appState.cart.map(function (item) { return item.id; });
+    const anchor = products.find(function (item) { return item.id === appState.cart[0].id; });
+    const recommendations = getRelatedProducts(anchor.id, 3).filter(function (item) { return !inCart.includes(item.id); }).slice(0, 2);
+    if (recommendations.length) {
+      list.innerHTML += "<section class='cart-recommendations'><span class='eyebrow'>Completa tu pedido</span><h3>También podría gustarte</h3><div class='cart-recommendation-list'>" + recommendations.map(function (item) { return relatedProductMarkup(item, true); }).join("") + "</div></section>";
+    }
   }
   const subtotalCents = appState.cart.reduce(function (total, item) {
     const product = products.find(function (entry) { return entry.id === item.id; });
-    return total + (product ? product.priceCents * item.qty : 0);
+    return total + (product ? (item.bundle ? packPriceCents(product) : product.priceCents) * item.qty : 0);
   }, 0);
   const subtotal = document.getElementById("cart-subtotal");
   if (subtotal) subtotal.textContent = formatPrice(subtotalCents);
@@ -412,15 +443,16 @@ function handleClick(event) {
     });
     card.dataset.selectedColor = target.dataset.color;
   }
-  if (action === "add-cart") {
+  if (action === "add-cart" || action === "add-pack") {
     const id = target.dataset.id;
     const main = document.getElementById("main-content");
     const card = target.closest("[data-product-card]");
     const product = products.find(function (item) { return item.id === id; });
-    const color = target.dataset.detail === "true" ? (main.dataset.selectedColor || product.base) : (card.dataset.selectedColor || product.base);
+    if (!product) return;
+    const color = target.dataset.detail === "true" ? (main.dataset.selectedColor || product.base) : (card ? card.dataset.selectedColor || product.base : product.base);
     const select = card ? card.querySelector("[data-size-for]") : null;
     const size = target.dataset.detail === "true" ? (main.dataset.selectedSize || "M") : (select ? select.value : "M");
-    addToCart(id, color, size);
+    addToCart(id, color, size, action === "add-pack");
   }
   if (action === "detail-color") {
     const main = document.getElementById("main-content");
