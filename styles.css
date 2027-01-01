@@ -115,7 +115,7 @@
 
 /* Lead magnet: modal compacto y adaptable a escritorio, tablet y móvil */
 .signup-layer{padding:16px;overflow-y:auto}
-.signup-dialog{width:min(520px,calc(100vw - 32px));aspect-ratio:3/2;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);border-radius:7px}
+.signup-dialog{width:min(640px,calc(100vw - 32px));aspect-ratio:3/2;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);border-radius:7px}
 .signup-desktop-art{object-fit:contain}
 .signup-close{top:1.8%;right:1.8%;width:6%;height:8%;border-radius:50%;background:#05050535}
 .signup-close span{font-size:0}
@@ -126,7 +126,7 @@
 .signup-status{font-size:clamp(7px,.75vw,10px)}
 @media (min-width:721px) and (max-width:1024px){
   .signup-layer{padding:18px}
-  .signup-dialog{width:min(500px,78vw);max-height:calc(100dvh - 36px);aspect-ratio:3/2}
+  .signup-dialog{width:min(570px,82vw);max-height:calc(100dvh - 36px);aspect-ratio:3/2}
   .signup-fields input{font-size:clamp(12px,1.6vw,16px)}
   .signup-terms{font-size:clamp(8px,1vw,10px)}
 }
