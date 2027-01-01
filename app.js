@@ -151,9 +151,8 @@ function renderShop() {
 function rackProductCard(product) {
   return "<article class='hanger-item reveal' data-product-card='" + product.id + "'>" +
     "<a class='hanger-product-link' href='producto.html?id=" + encodeURIComponent(product.id) + "' aria-label='Ver y comprar " + esc(product.name) + "'>" +
-    "<span class='hanger-hook' aria-hidden='true'></span><svg class='hanger-bar' viewBox='0 0 180 72' aria-hidden='true' focusable='false'><path d='M90 8 C90 -1 104 -2 109 7 C115 17 102 25 90 31 L10 65 L170 65 L90 31' fill='none' stroke='currentColor' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>" +
     "<span class='hanger-price-tag'>" + formatPrice(product.priceCents) + "</span>" +
-    "<span class='hanger-garment'><img src='" + product.image + "' alt='Camiseta " + esc(product.name) + "' loading='lazy' width='1122' height='1402'></span>" +
+    "<span class='hanger-garment'><svg class='hanger-inside' viewBox='0 0 180 150' aria-hidden='true' focusable='false'><path d='M90 0 C90 0 90 13 90 20 C90 28 82 32 72 38 L8 88 L90 113 L172 88 L108 38 C98 32 90 28 90 20' fill='none' stroke='#b8c5d3' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg><img src='" + product.image + "' alt='Camiseta " + esc(product.name) + "' loading='lazy' width='1122' height='1402'></span>" +
     "<span class='hanger-caption'><strong>" + esc(product.name) + "</strong><small>" + esc(product.tag) + "</small><b>VER PRENDA <span aria-hidden='true'>↗</span></b></span></a>" +
     "<button class='hanger-favorite " + (appState.favorites.includes(product.id) ? "active" : "") + "' type='button' data-action='favorite' data-id='" + product.id + "' aria-label='" + (appState.favorites.includes(product.id) ? "Quitar de" : "Añadir a") + " favoritos'>" + (appState.favorites.includes(product.id) ? "♥" : "♡") + "</button></article>";
 }
