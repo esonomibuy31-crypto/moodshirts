@@ -370,3 +370,72 @@
 .hanger-price-tag{z-index:5}
 @media(max-width:900px){.hanger-garment{height:235px}}
 @media(max-width:600px){.hanger-garment{height:220px}.hanger-garment .hanger-inside{top:-22px;width:82%;height:132px}}
+
+
+/* MoodShirts motion system — solo Inicio, Tienda y Producto */
+@keyframes ms-hero-rise{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes ms-stamp-drift{0%,100%{transform:rotate(10deg) translateY(0)}50%{transform:rotate(14deg) translateY(-9px)}}
+@keyframes ms-paint-float{0%,100%{translate:0 0;opacity:.68}50%{translate:0 -10px;opacity:1}}
+@keyframes ms-blue-pulse{0%,100%{box-shadow:0 0 0 0 #006bff00}50%{box-shadow:0 0 24px 2px #006bff40}}
+@keyframes ms-hanger-sway{0%,100%{transform:rotate(-.65deg)}50%{transform:rotate(.65deg)}}
+@keyframes ms-tag-swing{0%,100%{transform:rotate(3deg)}50%{transform:rotate(6deg)}}
+@keyframes ms-product-enter{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Inicio */
+body[data-page="home"] .hero-content{animation:ms-hero-rise .85s cubic-bezier(.2,.7,.2,1) both}
+body[data-page="home"] .hero-kicker{animation:ms-hero-rise .65s .08s both}
+body[data-page="home"] .hero h1{animation:ms-hero-rise .8s .16s both}
+body[data-page="home"] .hero-content p{animation:ms-hero-rise .8s .26s both}
+body[data-page="home"] .hero-content .btn{animation:ms-hero-rise .8s .36s both}
+body[data-page="home"] .hero-stamp{animation:ms-stamp-drift 5s ease-in-out infinite}
+body[data-page="home"] .paint-mark{animation:ms-paint-float 4s ease-in-out infinite}
+body[data-page="home"] .paint-mark.two{animation-delay:1.1s}
+body[data-page="home"] .benefit{transition:transform .28s ease,border-color .28s ease,color .28s ease}
+body[data-page="home"] .benefit:hover{transform:translateY(-5px);border-color:var(--blue);color:var(--blue2)}
+body[data-page="home"] .community-tile img{transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .4s ease}
+body[data-page="home"] .community-tile:hover img{transform:scale(1.055);filter:brightness(1.12)}
+body[data-page="home"] .brand-photo img{transition:transform .7s ease}
+body[data-page="home"] .brand-panel:hover .brand-photo img{transform:scale(1.035)}
+
+/* Tienda: prendas con balanceo muy sutil y etiquetas con pequeño movimiento */
+body[data-page="shop"] .hanger-item{animation:ms-product-enter .65s cubic-bezier(.2,.7,.2,1) both}
+body[data-page="shop"] .hanger-item:nth-child(2){animation-delay:.05s}
+body[data-page="shop"] .hanger-item:nth-child(3){animation-delay:.1s}
+body[data-page="shop"] .hanger-item:nth-child(4){animation-delay:.15s}
+body[data-page="shop"] .hanger-item:nth-child(5){animation-delay:.2s}
+body[data-page="shop"] .hanger-item:nth-child(6){animation-delay:.25s}
+body[data-page="shop"] .hanger-item:nth-child(7){animation-delay:.3s}
+body[data-page="shop"] .hanger-item:nth-child(8){animation-delay:.35s}
+body[data-page="shop"] .hanger-garment{transform-origin:50% 0;animation:ms-hanger-sway 4.8s ease-in-out infinite}
+body[data-page="shop"] .hanger-item:nth-child(even) .hanger-garment{animation-delay:-2.2s}
+body[data-page="shop"] .hanger-price-tag{transform-origin:top left;animation:ms-tag-swing 4.2s ease-in-out infinite}
+body[data-page="shop"] .hanger-item:nth-child(odd) .hanger-price-tag{animation-delay:-1.6s}
+body[data-page="shop"] .hanger-item:hover .hanger-price-tag,body[data-page="shop"] .hanger-item:focus-within .hanger-price-tag{animation-play-state:paused;transform:rotate(0deg);box-shadow:0 0 18px #087cff55}
+body[data-page="shop"] .hanger-product-link{transition:filter .25s ease}
+body[data-page="shop"] .hanger-item:hover .hanger-product-link,body[data-page="shop"] .hanger-item:focus-within .hanger-product-link{filter:drop-shadow(0 0 12px #087cff25)}
+body[data-page="shop"] .shop-scroll-controls button{transition:transform .2s ease,background .2s ease,border-color .2s ease}
+body[data-page="shop"] .shop-scroll-controls button:hover{transform:translateY(-2px)}
+
+/* Ficha de producto */
+body[data-page="product"] .product-detail{animation:ms-product-enter .7s cubic-bezier(.2,.7,.2,1) both}
+body[data-page="product"] .detail-image{overflow:hidden;animation:ms-blue-pulse 4.5s ease-in-out infinite}
+body[data-page="product"] .detail-image img{transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .4s ease}
+body[data-page="product"] .detail-image:hover img{transform:scale(1.035);filter:drop-shadow(0 12px 22px #006bff35)}
+body[data-page="product"] .detail-copy>*{animation:ms-hero-rise .55s both}
+body[data-page="product"] .detail-copy>*:nth-child(1){animation-delay:.04s}
+body[data-page="product"] .detail-copy>*:nth-child(2){animation-delay:.1s}
+body[data-page="product"] .detail-copy>*:nth-child(3){animation-delay:.16s}
+body[data-page="product"] .detail-copy>*:nth-child(4){animation-delay:.22s}
+body[data-page="product"] .detail-copy>*:nth-child(5){animation-delay:.28s}
+body[data-page="product"] .detail-copy>*:nth-child(6){animation-delay:.34s}
+body[data-page="product"] .size-choice button,body[data-page="product"] .color-choice button{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+body[data-page="product"] .size-choice button:hover,body[data-page="product"] .color-choice button:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 0 13px #006bff35}
+body[data-page="product"] .detail-actions .btn{transition:transform .2s ease,box-shadow .2s ease}
+body[data-page="product"] .detail-actions .btn:hover{transform:translateY(-3px);box-shadow:0 8px 24px #006bff40}
+
+/* Accesibilidad: desactivar movimiento cuando el visitante lo solicita */
+@media(prefers-reduced-motion:reduce){
+ body[data-page="home"] .hero-content,body[data-page="home"] .hero-kicker,body[data-page="home"] .hero h1,body[data-page="home"] .hero-content p,body[data-page="home"] .hero-content .btn,body[data-page="home"] .hero-stamp,body[data-page="home"] .paint-mark,
+ body[data-page="shop"] .hanger-item,body[data-page="shop"] .hanger-garment,body[data-page="shop"] .hanger-price-tag,
+ body[data-page="product"] .product-detail,body[data-page="product"] .detail-image,body[data-page="product"] .detail-copy>*{animation:none!important;transition:none!important;transform:none!important}
+}
