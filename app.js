@@ -151,7 +151,7 @@ function renderShop() {
 function rackProductCard(product) {
   return "<article class='hanger-item reveal' data-product-card='" + product.id + "'>" +
     "<a class='hanger-product-link' href='producto.html?id=" + encodeURIComponent(product.id) + "' aria-label='Ver y comprar " + esc(product.name) + "'>" +
-    "<span class='hanger-hook' aria-hidden='true'></span><span class='hanger-bar' aria-hidden='true'></span>" +
+    "<span class='hanger-hook' aria-hidden='true'></span><svg class='hanger-bar' viewBox='0 0 180 72' aria-hidden='true' focusable='false'><path d='M90 8 C90 -1 104 -2 109 7 C115 17 102 25 90 31 L10 65 L170 65 L90 31' fill='none' stroke='currentColor' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>" +
     "<span class='hanger-price-tag'>" + formatPrice(product.priceCents) + "</span>" +
     "<span class='hanger-garment'><img src='" + product.image + "' alt='Camiseta " + esc(product.name) + "' loading='lazy' width='1122' height='1402'></span>" +
     "<span class='hanger-caption'><strong>" + esc(product.name) + "</strong><small>" + esc(product.tag) + "</small><b>VER PRENDA <span aria-hidden='true'>↗</span></b></span></a>" +
