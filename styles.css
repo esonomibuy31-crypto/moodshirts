@@ -322,3 +322,37 @@
 @media(min-width:1100px){.hanger-rail{grid-auto-columns:minmax(150px,1fr)}}
 @media(max-width:900px){.hanger-rail{grid-auto-columns:180px}.hanger-product-link{min-height:340px}.hanger-garment{height:215px}}
 @media(max-width:600px){.rack-intro-inner{min-height:205px;padding-top:30px;padding-bottom:30px}.rack-intro-inner h1{font-size:clamp(2.8rem,13vw,4.2rem)}.rack-intro-inner p{max-width:290px;font-size:.85rem}.rack-intro-mark{width:86px;height:86px;flex-basis:86px;opacity:.85}.rack-intro-mark span{font-size:1.9rem}.rack-intro-mark b{font-size:.42rem}.rack-showroom{padding-top:20px}.rack-topline{font-size:.53rem;padding-bottom:16px}.rack-controls{gap:10px}.rack-heading{margin-bottom:4px}.hanger-rail{grid-auto-columns:155px;gap:8px}.hanger-product-link{min-height:320px}.hanger-garment{height:200px}.hanger-caption strong{font-size:.7rem}.hanger-price-tag{right:1px;font-size:.62rem}.hanger-favorite{left:0;width:27px;height:27px}}
+
+
+/* Ajuste de identidad: barra y perchas visibles sobre fondo negro y azul eléctrico */
+.rack-showroom{background:radial-gradient(ellipse at 50% 0%,#102b4d 0%,#080f1b 34%,#050505 76%);color:#fff}
+.rack-topline{color:#a9cfff}
+.rack-topline i{background:#087cff;box-shadow:0 0 12px #087cff}
+.rack-showroom .shop-search{border-color:#24466d;background:#090f18;color:#fff}
+.rack-showroom .shop-search input{color:#fff}
+.rack-showroom .shop-search input::placeholder{color:#8798ad}
+.rack-showroom .shop-search:focus-within{border-color:#087cff;box-shadow:0 0 0 2px #087cff22}
+.rack-showroom .filter-chip{border-color:#29415d;background:#0b1421;color:#e8f1ff}
+.rack-showroom .filter-chip.active,.rack-showroom .filter-chip:hover{border-color:#087cff;background:#087cff;color:#fff}
+.rack-showroom .shop-result-count{color:#9cb4d1}
+.rack-showroom .shop-scroll-controls button{border-color:#24558b;background:#0b1727;color:#fff}
+.rack-showroom .shop-scroll-controls button:hover{border-color:#087cff;background:#087cff;color:#fff}
+.hanger-rail:before{top:17px;height:5px;background:linear-gradient(180deg,#8b9aaa 0%,#26384d 45%,#0b1420 100%);box-shadow:0 2px 8px #087cff33,0 1px 2px #000}
+.hanger-hook{z-index:3;width:16px;height:24px;margin-top:-3px;border:0;border-radius:0;color:#aab8c8}
+.hanger-hook:before{content:"";position:absolute;left:4px;top:0;width:8px;height:14px;border:2px solid #aeb8c4;border-bottom:0;border-radius:9px 9px 0 0}
+.hanger-hook:after{left:7px;top:12px;width:2px;height:14px;background:#aeb8c4}
+.hanger-bar{position:relative;z-index:2;display:block;width:83%;height:43px;margin-top:1px;overflow:visible;color:#aeb8c4;filter:drop-shadow(0 2px 2px #0009)}
+.hanger-bar path{stroke:#b8c5d3}
+.hanger-price-tag{top:56px;right:2px;border-color:#1d3858;background:#087cff;color:#fff;box-shadow:2px 4px 12px #0008;transform:rotate(4deg)}
+.hanger-price-tag:before{background:#9fcaff}
+.hanger-garment{height:222px;margin-top:0}
+.hanger-garment img{filter:drop-shadow(0 12px 8px #0009)}
+.hanger-caption{color:#fff}
+.hanger-caption small{color:#9aaec6}
+.hanger-caption b{color:#2991ff}
+.hanger-favorite{top:58px;border-color:#28517d;background:#071321;color:#fff}
+.hanger-favorite.active{border-color:#1685ff;background:#087cff;color:#fff}
+.rack-bottom-note{color:#9db1ca}
+.rack-bottom-note span{color:#1685ff}
+.hanger-rail .empty-state{color:#fff}
+@media(max-width:600px){.hanger-bar{height:38px}.hanger-price-tag{top:52px}.hanger-favorite{top:54px}}
