@@ -347,7 +347,7 @@ function showCookieNotice() {
   document.body.appendChild(notice);
 }
 function showSignupPopup() {
-  const storageKey = "moodshirts.signup-popup.seen.v1";
+  const storageKey = "moodshirts.signup-popup.seen.v2";
   try { if (sessionStorage.getItem(storageKey) === "1") return; } catch (error) { /* El navegador puede bloquear el almacenamiento de sesión. */ }
   const popup = document.createElement("div");
   popup.className = "signup-layer";
