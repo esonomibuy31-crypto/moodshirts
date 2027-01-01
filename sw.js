@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "moodshirts-static-v38";
+const CACHE_NAME = "moodshirts-static-v39";
 const FILES = [
   "./", "./index.html", "./faq.html", "./tienda.html", "./producto.html", "./sobre-mi.html", "./blog.html", "./contacto.html",
   "./aviso-legal.html", "./politica-cookies.html", "./politica-privacidad.html", "./envios-devoluciones.html", "./terminos-condiciones.html",
@@ -19,6 +19,35 @@ self.addEventListener("activate", function (event) {
 });
 self.addEventListener("fetch", function (event) {
   if (event.request.method !== "GET" || new URL(event.request.url).origin !== self.location.origin) return;
+  const url = new URL(event.request.url);
+  const isNavigation = event.request.mode === "navigate" || event.request.destination === "document";
+  // Always revalidate HTML pages so GitHub Pages updates are visible without manual cache clearing.
+  if (isNavigation) {
+    event.respondWith(fetch(new Request(event.request, { cache: "no-store" })).then(function (response) {
+      if (response && response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, copy); });
+      }
+      return response;
+    }).catch(function () {
+      return caches.match(event.request).then(function (cached) {
+        return cached || caches.match("./index.html");
+      });
+    }));
+    return;
+  }
+  // Versioned CSS/JS are fetched from the network first; other assets retain offline cache support.
+  const isVersionedAsset = /\.(?:css|js)$/.test(url.pathname) && url.search;
+  if (isVersionedAsset) {
+    event.respondWith(fetch(new Request(event.request, { cache: "no-store" })).then(function (response) {
+      if (response && response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, copy); });
+      }
+      return response;
+    }).catch(function () { return caches.match(event.request); }));
+    return;
+  }
   event.respondWith(caches.match(event.request).then(function (cached) {
     if (cached) return cached;
     return fetch(event.request).then(function (response) {
@@ -28,9 +57,7 @@ self.addEventListener("fetch", function (event) {
       }
       return response;
     }).catch(function () {
-      if (event.request.mode === "navigate") return caches.match("./index.html");
       return new Response("", { status: 503, statusText: "Sin conexión" });
     });
   }));
 });
-
