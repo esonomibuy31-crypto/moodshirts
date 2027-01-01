@@ -253,3 +253,24 @@
 .faq-contact h2{margin:5px 0;font-size:clamp(2rem,4vw,3rem)}
 .faq-contact p{margin:0;color:#c5cbd5}
 @media(max-width:600px){.faq-item summary{min-height:60px;padding:15px;font-size:.92rem}.faq-answer{padding:0 15px 16px}.faq-contact{align-items:flex-start;flex-direction:column;padding:20px}}
+
+
+/* Selector frontal/trasera de camisetas */
+.product-media{position:relative}
+.product-view-toggle,.detail-view-toggle{
+  position:absolute;z-index:4;left:50%;bottom:12px;transform:translateX(-50%);
+  min-height:38px;padding:8px 15px;border:1px solid #1680ff;border-radius:99px;
+  background:#050505eF;color:#fff;font-size:.72rem;font-weight:850;letter-spacing:.04em;
+  white-space:nowrap;cursor:pointer;box-shadow:0 5px 18px #0009;
+}
+.product-view-toggle:hover,.detail-view-toggle:hover{background:#0759bd;border-color:#fff}
+.product-view-toggle:focus-visible,.detail-view-toggle:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.detail-image{position:relative;padding-bottom:58px}
+.detail-image .detail-view-toggle{bottom:38px}
+.view-note{position:absolute;left:12px;right:12px;bottom:10px;color:#999;font-size:.68rem;line-height:1.35;text-align:center}
+@media(max-width:720px){
+  .product-view-toggle{bottom:9px;min-height:34px;padding:7px 12px;font-size:.66rem}
+  .detail-image{padding-bottom:66px}
+  .detail-image .detail-view-toggle{bottom:42px}
+  .view-note{font-size:.64rem}
+}
