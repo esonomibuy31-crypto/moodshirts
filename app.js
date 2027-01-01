@@ -550,7 +550,9 @@ function setupReveal() {
 }
 function registerServiceWorker() {
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-    navigator.serviceWorker.register("./sw.js").catch(function (error) { console.info("PWA offline no disponible en este navegador.", error); });
+    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(function (registration) {
+      registration.update().catch(function () {});
+    }).catch(function (error) { console.info("PWA offline no disponible en este navegador.", error); });
   }
 }
 document.addEventListener("click", handleClick);
