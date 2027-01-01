@@ -115,7 +115,7 @@
 
 /* Lead magnet: modal compacto y adaptable a escritorio, tablet y móvil */
 .signup-layer{padding:16px;overflow-y:auto}
-.signup-dialog{width:min(1000px,calc(100vw - 32px));aspect-ratio:3/2;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);border-radius:7px}
+.signup-dialog{width:min(900px,calc(100vw - 32px));aspect-ratio:3/2;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);border-radius:7px}
 .signup-desktop-art{object-fit:contain}
 .signup-close{top:1.8%;right:1.8%;width:6%;height:8%;border-radius:50%;background:#05050535}
 .signup-close span{font-size:0}
