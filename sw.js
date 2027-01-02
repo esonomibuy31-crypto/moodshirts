@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "moodshirts-static-v41";
+const CACHE_NAME = "moodshirts-static-v42";
 // No se precargan recursos para que un archivo antiguo o inexistente no bloquee la actualización.
 
 self.addEventListener("install", function (event) {
