@@ -427,7 +427,52 @@ function initializeShell() {
   document.getElementById("site-header").innerHTML = headerMarkup();
   document.getElementById("site-footer").innerHTML = footerMarkup();
   document.getElementById("ui-root").innerHTML = "<div class='overlay' data-action='cart-close'></div><aside class='cart-drawer' aria-label='Tu cesta' aria-hidden='true'><div class='drawer-head'><h2>Tu cesta</h2><button class='icon-button' type='button' data-action='cart-close' aria-label='Cerrar cesta'>" + icon("close") + "</button></div><div class='cart-list' id='cart-list'></div><div class='drawer-foot'><div class='cart-subtotal'><span>Subtotal de productos</span><strong id='cart-subtotal'>0 €</strong></div><p>El envío no está incluido. La cesta se guarda en este dispositivo y no tramita pagos ni pedidos.</p><div class='drawer-actions'><button class='btn btn-small' type='button' data-action='export-data'>Exportar</button><button class='btn btn-small btn-outline' type='button' data-action='import-trigger'>Restaurar copia</button><input class='sr-only' type='file' id='restore-file' accept='application/json'><button class='btn btn-small btn-outline' type='button' data-action='clear-data'>Vaciar</button></div></div></aside>";
+  document.body.insertAdjacentHTML("beforeend", "<aside class='ms-player' id='ms-player' aria-label='Reproductor de música'><div class='ms-player-info'><span class='ms-player-kicker'>MOODSHIRTS RADIO</span><strong>Y Qué Fue</strong><small>Don Miguelo</small></div><button class='ms-player-toggle' id='ms-player-toggle' type='button' aria-label='Reproducir música' aria-pressed='false'>▶</button><div class='ms-player-track'><span id='ms-player-time'>0:00</span><input id='ms-player-progress' type='range' min='0' max='100' value='0' step='0.1' aria-label='Progreso de la canción'><span id='ms-player-duration'>0:00</span></div><label class='ms-player-volume' aria-label='Volumen'>♪<input id='ms-player-volume' type='range' min='0' max='1' value='0.7' step='0.01'></label><audio id='ms-player-audio' preload='metadata' src='https://d2ol7oe51mr4n9.cloudfront.net/user_3JstgsJiTAfSXo5OBlgdcrIa3kt/c4abdac8-689f-442a-908f-5fbcf1d4abf4.mp3'></audio></aside>");
+  setupMoodPlayer();
   renderMain(); renderCart(); updateCartCount(); showCookieNotice();
+}
+function setupMoodPlayer() {
+  const audio = document.getElementById("ms-player-audio");
+  const toggle = document.getElementById("ms-player-toggle");
+  const progress = document.getElementById("ms-player-progress");
+  const volume = document.getElementById("ms-player-volume");
+  const current = document.getElementById("ms-player-time");
+  const duration = document.getElementById("ms-player-duration");
+  if (!audio || !toggle || !progress || !volume) return;
+  audio.volume = 0.7;
+  function clock(value) {
+    if (!Number.isFinite(value)) return "0:00";
+    return Math.floor(value / 60) + ":" + String(Math.floor(value % 60)).padStart(2, "0");
+  }
+  toggle.addEventListener("click", function () {
+    if (audio.paused) {
+      audio.play().then(function () {
+        toggle.textContent = "Ⅱ";
+        toggle.setAttribute("aria-label", "Pausar música");
+        toggle.setAttribute("aria-pressed", "true");
+      }).catch(function () { notify("No se ha podido reproducir la música. Comprueba tu conexión."); });
+    } else {
+      audio.pause();
+      toggle.textContent = "▶";
+      toggle.setAttribute("aria-label", "Reproducir música");
+      toggle.setAttribute("aria-pressed", "false");
+    }
+  });
+  audio.addEventListener("loadedmetadata", function () { duration.textContent = clock(audio.duration); });
+  audio.addEventListener("timeupdate", function () {
+    current.textContent = clock(audio.currentTime);
+    if (Number.isFinite(audio.duration) && audio.duration > 0) progress.value = String(audio.currentTime / audio.duration * 100);
+  });
+  progress.addEventListener("input", function () {
+    if (Number.isFinite(audio.duration) && audio.duration > 0) audio.currentTime = Number(progress.value) / 100 * audio.duration;
+  });
+  volume.addEventListener("input", function () { audio.volume = Number(volume.value); });
+  audio.addEventListener("ended", function () {
+    toggle.textContent = "▶";
+    toggle.setAttribute("aria-label", "Reproducir música");
+    toggle.setAttribute("aria-pressed", "false");
+    progress.value = "0";
+  });
 }
 function toggleMenu() {
   const nav = document.getElementById("main-nav");
@@ -555,13 +600,13 @@ function registerServiceWorker() {
     if (refreshing) return;
     refreshing = true;
     try {
-      const key = "moodshirts-worker-refresh-v41";
+      const key = "moodshirts-worker-refresh-v42";
       if (sessionStorage.getItem(key) === "1") return;
       sessionStorage.setItem(key, "1");
     } catch (error) { /* La actualización sigue funcionando sin sessionStorage. */ }
     location.reload();
   });
-  navigator.serviceWorker.register("./sw.js?v=41", { updateViaCache: "none" }).then(function (registration) {
+  navigator.serviceWorker.register("./sw.js?v=42", { updateViaCache: "none" }).then(function (registration) {
     registration.update().catch(function () {});
   }).catch(function (error) { console.info("PWA offline no disponible en este navegador.", error); });
 }
